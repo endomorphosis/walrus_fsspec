@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "walrus-fsspec"
+version = "0.1.0"
+description = "fsspec backend for Walrus blob storage"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Benjamin Barber" }
+]
+keywords = ["fsspec", "walrus", "blob-storage", "filesystem"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: System :: Filesystems",
+]
+dependencies = [
+  "fsspec>=2023.10.0",
+  "httpx>=0.24.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+]
+dev = [
+  "build>=1",
+  "pytest>=8",
+  "ruff>=0.5",
+  "twine>=5",
+]
+
+[project.entry-points."fsspec.specs"]
+walrus = "walrus_fsspec:WalrusFileSystem"
+
+[project.urls]
+Homepage = "https://github.com/endomorphosis/walrus_fsspec"
+Issues = "https://github.com/endomorphosis/walrus_fsspec/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+markers = [
+  "live: tests that use live Walrus network endpoints and may create blobs",
+  "cli: tests that shell out to the Walrus CLI and require a funded Sui wallet",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
